@@ -3,8 +3,8 @@ import fs from "fs";
 import * as dotenv from "dotenv";
 dotenv.config();
 
-import loadPage from "./loadPage";
-import { generateReport } from "./report/generator";
+import loadPage from "./loadPage.js";
+import { generateReport } from "./report/generator.js";
 
 const TEST_PAGES_PATH = process.env.TEST_PAGES_PATH || "tests/example.json";
 

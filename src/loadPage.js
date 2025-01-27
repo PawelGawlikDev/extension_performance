@@ -1,20 +1,23 @@
 import { v4 as uuid } from "uuid";
 
-import { getBrowser } from "./helper/puppeteer";
-import { bytesToMB, getProgressBar, objAverage, sleep } from "./helper/utils";
-import { baseExtChartSettings } from "./report/chart";
+import { getBrowser } from "./helper/puppeteer.js";
+import {
+  bytesToMB,
+  getProgressBar,
+  objAverage,
+  sleep,
+} from "./helper/utils.js";
+import { baseExtChartSettings } from "./report/chart.js";
 
 const loadPage = async (url, options) => {
   const browser = await getBrowser(options);
 
   await sleep(3000);
 
-  // prewarm sub resource cache
   const tmp = await browser.newPage();
   await tmp.goto(url, { waitUntil: "networkidle0", timeout: 0 });
   await tmp.close();
 
-  // testing target page
   const page = await browser.newPage();
   await page.bringToFront();
   await page.goto(url, { waitUntil: "networkidle0", timeout: 0 });

@@ -1,22 +1,17 @@
 {
-  "name": "webext-profiler",
+  "name": "extension_performance",
   "version": "1.0.0",
-  "main": "src.js",
-  "repository": "git@github.com:joannechen1223/webext-profiler.git",
-  "author": "joannechen1223 <joannechen1223@gmail.com>",
+  "author": "PawelGawlikDev <pawelgawlik.dev@gmail.com>",
+  "type": "module",
   "license": "MIT",
   "scripts": {
     "lint": "eslint .",
     "prettier": "prettier --write src/**/*.js",
-    "test": "babel-node src/index.js"
+    "test": "node src/index.js"
   },
   "devDependencies": {
-    "@babel/cli": "^7.26.4",
-    "@babel/core": "^7.26.0",
-    "@babel/node": "^7.26.0",
-    "@babel/preset-env": "^7.26.0",
-    "@eslint/js": "^9.18.0",
-    "eslint": "^9.18.0",
+    "@eslint/js": "^9.19.0",
+    "eslint": "^9.19.0",
     "globals": "^15.14.0",
     "prettier": "3.4.2"
   },
@@ -27,7 +22,7 @@
   "dependencies": {
     "cli-progress": "^3.12.0",
     "dotenv": "^16.4.7",
-    "puppeteer": "^24.1.0",
+    "puppeteer": "^24.1.1",
     "uuid": "^11.0.5"
   }
 }

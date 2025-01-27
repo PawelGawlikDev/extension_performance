@@ -1,9 +1,9 @@
 import fs from "fs";
 
-import { generateChartHtml, generateChartScript } from "./chart";
-import { metrics } from "../helper/metrics";
-import { toISOLocal, yyyyMMddHHmm } from "../helper/datetime";
-import { internalCss } from "./style";
+import { generateChartHtml, generateChartScript } from "./chart.js";
+import { metrics } from "../helper/metrics.js";
+import { toISOLocal, yyyyMMddHHmm } from "../helper/datetime.js";
+import { internalCss } from "./style.js";
 
 const COLOR = {
   GREEN: "#ddead1",
