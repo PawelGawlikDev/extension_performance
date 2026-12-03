@@ -1,0 +1,68 @@
+name: Extension reports
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      previous-artifact:
+        description: Artifact containing the previous unpacked build (manifest.json at root)
+        type: string
+        required: true
+      candidate-artifact:
+        description: Artifact containing the new unpacked build (manifest.json at root)
+        type: string
+        required: true
+      iterations:
+        type: number
+        default: 3
+      pages:
+        description: Optional pages JSON file in the calling repository
+        type: string
+
+jobs:
+  report:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # A reusable workflow normally checks out the calling repository.
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run lint
+      - run: bun run test:unit
+      - run: bun run build
+      - uses: actions/download-artifact@v4
+        if: inputs.previous-artifact
+        with:
+          name: ${{ inputs.previous-artifact }}
+          path: builds/previous
+      - uses: actions/download-artifact@v4
+        if: inputs.candidate-artifact
+        with:
+          name: ${{ inputs.candidate-artifact }}
+          path: builds/candidate
+      - name: Create example releases for a manual smoke run
+        if: github.event_name == 'workflow_dispatch' && !inputs.candidate-artifact
+        run: |
+          mkdir -p builds/{previous,candidate}
+          echo '{"manifest_version":3,"name":"Smoke test","version":"1"}' > builds/previous/manifest.json
+          echo '{"manifest_version":3,"name":"Smoke test","version":"2"}' > builds/candidate/manifest.json
+      - run: bun run check:update builds/previous builds/candidate
+      - uses: actions/checkout@v4
+        if: inputs.pages
+        with:
+          path: consumer
+      - run: bun run profile builds/previous builds/candidate
+        env:
+          TEST_PAGES_PATH: ${{ inputs.pages && format('consumer/{0}', inputs.pages) || '' }}
+          ITERATIONS: ${{ inputs.iterations || 1 }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extension-reports
+          path: reports/

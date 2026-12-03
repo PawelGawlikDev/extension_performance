@@ -36,10 +36,19 @@ export const metrics = {
     description:
       "PerformanceNavigationTiming.loadEventEnd - PerformanceNavigationTiming.domContentLoadedEventEnd",
   },
-  lcp: {
-    label: "LCP",
-    unit: "ms",
-    description:
-      "Largest Contentful Paint, the render time of the largest image or text block visible within the viewport.",
-  },
 };
+
+export type Metric = keyof typeof metrics;
+export const metricKeys = Object.keys(metrics) as Metric[];
+
+export function averageMetrics(samples: Record<Metric, number>[]) {
+  if (!samples.length) throw new Error("Expected at least one measurement.");
+  const average = { ...samples[0] };
+  for (const key of metricKeys) {
+    average[key] =
+      samples.reduce((sum, reading) => sum + reading[key], 0) / samples.length;
+    if (!Number.isFinite(average[key]))
+      throw new Error(`Missing measurement: ${key}`);
+  }
+  return average;
+}

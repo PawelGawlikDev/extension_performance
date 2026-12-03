@@ -1,33 +1,49 @@
 {
-  "name": "extension_performance",
+  "name": "extension-testing-tools",
   "version": "1.0.0",
+  "description": "Profile Chrome extension builds and test signed extension updates locally or in CI.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "extension-testing-tools": "dist/cli.js"
+  },
+  "files": ["dist", "public", "licenses", "assets/readme", "examples"],
+  "repository": "github:PawelGawlikDev/extension_performance",
   "author": "PawelGawlikDev <pawelgawlik.dev@gmail.com>",
   "type": "module",
+  "packageManager": "bun@1.4.2",
   "license": "MIT",
   "scripts": {
     "lint": "eslint .",
-    "prettier": "prettier --write src/**/*.js",
-    "test": "node src/index.js"
+    "prettier": "prettier --write src",
+    "build": "tsc",
+    "prepack": "tsc",
+    "test": "bun src/cli.ts profile",
+    "test:unit": "bun test ./tests",
+    "profile": "bun src/cli.ts profile",
+    "show-report": "bun src/cli.ts show-report",
+    "baseline": "bun src/cli.ts baseline",
+    "start": "bun src/cli.ts serve",
+    "check:update": "bun src/cli.ts check-update",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "express": "^5",
+    "open": "^10",
+    "pbf": "^5.0.0",
+    "puppeteer": "^24.38.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.21.0",
-    "eslint": "^9.21.0",
-    "globals": "^16.0.0",
-    "prettier": "3.5.3"
-  },
-  "pre-commit": [
-    "lint",
-    "prettier"
-  ],
-  "dependencies": {
-    "cli-progress": "^3.12.0",
-    "dotenv": "^16.4.7",
-    "puppeteer": "^24.3.1",
-    "uuid": "^11.1.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "puppeteer"
-    ]
+    "@eslint/js": "^9",
+    "@types/adm-zip": "^0.5.7",
+    "@types/express": "^5",
+    "@types/node": "^22",
+    "eslint": "^9",
+    "globals": "^16",
+    "prettier": "^3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8"
   }
 }

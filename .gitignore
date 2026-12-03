@@ -14,3 +14,6 @@ extensions/
 .idea
 .testenv
 .env
+key.pem
+dist/
+*.tgz
