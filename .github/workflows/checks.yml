@@ -1,0 +1,23 @@
+name: Pull request checks
+on: pull_request
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [lint, test]
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - if: matrix.check == 'lint'
+        run: bun run lint
+      - if: matrix.check == 'test'
+        run: bun run test:unit
